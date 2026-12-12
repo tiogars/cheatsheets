@@ -152,6 +152,8 @@ Exécuter des scripts, gérer les dépendances et tester.
 Documentation : [Documentation de Python 3.15.2](https://docs.python.org/3/)
 Site de référence : [Python.org](https://www.python.org/)
 
+Fiche complémentaire : [DevSheets — Python](https://devsheets.io/sheets/python)
+
 **Version de référence (11 novembre 2026) :** Python 3.15.2.
 
 **Prérequis :** Python 3 installé. Utiliser `python3` si nécessaire sous macOS/Linux.

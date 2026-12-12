@@ -152,6 +152,8 @@ Syntaxe, types et fonctionnalités essentielles du langage.
 Documentation : [Guide C#](https://learn.microsoft.com/fr-fr/dotnet/csharp/)
 et [visite guidée](https://learn.microsoft.com/fr-fr/dotnet/csharp/tour-of-csharp/).
 
+Fiche complémentaire : [DevSheets — C#](https://devsheets.io/sheets/csharp)
+
 **Prérequis :** SDK .NET installé.
 
 ```shell
