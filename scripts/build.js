@@ -46,8 +46,11 @@ for (const file of files) {
   console.log(`  ✓ ${name}.html, ${name}.pdf, ${name}.pptx`);
 }
 
-// Copy index.html to dist
+// Copy the landing page and its assets to dist
 copyFileSync(join(rootDir, 'src', 'index.html'), join(distDir, 'index.html'));
-console.log('\n✓ Copied index.html to dist');
+copyFileSync(join(rootDir, 'src', 'favicon.ico'), join(distDir, 'favicon.ico'));
+mkdirSync(join(distDir, 'logos'), { recursive: true });
+copyFileSync(join(rootDir, 'src', 'logos', 'fiche-code.svg'), join(distDir, 'logos', 'fiche-code.svg'));
+console.log('\n✓ Copied index.html and logo assets to dist');
 
 console.log('\nBuild completed successfully!');
