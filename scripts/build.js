@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execSync } from 'node:child_process';
-import { copyFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
+import { copyFileSync, readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,9 +31,38 @@ for (const file of files) {
     cwd: rootDir
   });
   
-  // Build PDF
-  execSync(`marp "${inputPath}" --html --pdf --pdf-outlines --output "${join(distDir, name + '.pdf')}"`, {
-    stdio: 'inherit',
+  // Combine the presentation slides into two compact printable pages.
+  const source = readFileSync(inputPath, 'utf8')
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+    .replace(/<style>[\s\S]*?<\/style>/, '')
+    .replace(/<!-- _class: lead -->/, '');
+  const slides = [''];
+  let fence = '';
+  for (const line of source.trim().split(/\r?\n/)) {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (marker) {
+      if (!fence) fence = marker[1];
+      else if (marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = '';
+    }
+    if (!fence && /^---\s*$/.test(line)) slides.push('');
+    else slides[slides.length - 1] += `${line}\n`;
+  }
+  const totalLength = slides.reduce((sum, slide) => sum + slide.length, 0);
+  let length = 0;
+  let split = 1;
+  let bestDifference = Infinity;
+  for (let i = 0; i < slides.length - 1; i++) {
+    length += slides[i].length;
+    const difference = Math.abs(totalLength / 2 - length);
+    if (difference < bestDifference) {
+      split = i + 1;
+      bestDifference = difference;
+    }
+  }
+  const printSource = `---\nmarp: true\n---\n\n${slides.slice(0, split).join('\n\n')}\n\n---\n\n${slides.slice(split).join('\n\n')}`;
+  execSync(`marp - --html --pdf --pdf-outlines --theme "${join(rootDir, 'scripts', 'print.css')}" --output "${join(distDir, name + '.pdf')}"`, {
+    input: printSource,
+    stdio: ['pipe', 'inherit', 'inherit'],
     cwd: rootDir
   });
   
