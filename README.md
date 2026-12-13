@@ -26,11 +26,48 @@ make build
 
 La génération crée le répertoire `dist/`, avec la page d’accueil et les fichiers HTML, PDF et PPTX de chaque thématique. Ouvrez `dist/index.html` pour parcourir les fiches générées.
 
+## Récupérer les PDF à jour
+
+Le [flux RSS](https://tiogars.github.io/cheatsheets/rss.xml) énumère tous les PDF, leurs liens de téléchargement et leurs dates de mise à jour. Les scripts téléchargent les documents absents ou plus récents que leur copie locale, sans supprimer les autres fichiers. La date du fichier téléchargé correspond à celle du flux. Un téléchargement interrompu ou une réponse qui n’est pas un PDF ne remplace pas la copie existante.
+
+### Linux
+
+Prérequis : Python 3 ; Bash et `crontab` pour la tâche planifiée. Depuis la racine du dépôt :
+
+```shell
+python3 scripts/download-pdfs.py "$HOME/dev/cheatsheets"
+bash scripts/install-download-task.sh
+```
+
+### Windows
+
+Prérequis : Windows PowerShell 5.1 ou PowerShell 7 et le Planificateur de tâches. Depuis la racine du dépôt, dans PowerShell :
+
+```powershell
+.\scripts\download-pdfs.ps1 -Destination "$HOME\dev\cheatsheets"
+.\scripts\install-download-task.ps1
+```
+
+Si votre politique PowerShell bloque les scripts téléchargés, examinez-les puis utilisez `Unblock-File` sur ces fichiers, conformément à la politique de votre organisation.
+
+Sans paramètre, les récupérateurs utilisent le sous-dossier `dev/cheatsheets` du dossier personnel. Chaque installateur demande le dossier de destination et propose ce même emplacement par défaut (Entrée pour accepter). Il transmet le chemin choisi au récupérateur et crée une tâche quotidienne à **08 h**, en remplaçant sa propre tâche si elle existe déjà. Sous Windows, la tâche s’exécute avec les droits de l’utilisateur et nécessite une session ouverte ; une exécution manquée est rattrapée dès que possible.
+
+Vous pouvez aussi récupérer les scripts sans cloner le dépôt depuis [le dossier publié](https://tiogars.github.io/cheatsheets/scripts/download-pdfs.py) : les quatre fichiers sont disponibles sous `https://tiogars.github.io/cheatsheets/scripts/` (`download-pdfs.py`, `download-pdfs.ps1`, `install-download-task.sh`, `install-download-task.ps1`). Enregistrez le récupérateur et son installateur dans le **même dossier permanent** : la tâche utilise leur chemin absolu. Les PDF peuvent être stockés ailleurs, y compris dans un chemin contenant des espaces. Sous Linux, les chemins contenant `%` ou un saut de ligne ne sont pas acceptés par l’installateur.
+
+Pour désinstaller : retirez la ligne marquée `# cheatsheets-pdf` avec `crontab -e` sous Linux, ou exécutez `Unregister-ScheduledTask -TaskName 'Cheatsheets-PDF' -Confirm:$false` sous Windows.
+
+### Mettre à jour le RSS
+
+Après toute modification des sources, exécutez **`make build`** : les exports et `dist/rss.xml` sont régénérés ensemble. Pour régénérer uniquement le flux à partir de PDF déjà générés, exécutez **`make rss`** (ou `node scripts/update-rss.js`).
+
+Les dates proviennent de la dernière modification Git de chaque thématique ou des fichiers communs qui influencent les PDF (`scripts/build.js`, `scripts/print.css`, `package.json`, `pnpm-lock.yaml`). Utilisez un historique Git complet (`git fetch --unshallow` pour un clone superficiel) et versionnez les modifications avant la génération destinée à la publication. Une nouvelle source non encore versionnée utilise sa date de modification locale. GitHub Actions récupère automatiquement l’historique complet et publie le RSS avec les PDF à chaque déploiement.
+
 ### Autres commandes
 
 | Commande | Description |
 | --- | --- |
 | `make serve` | Lance le serveur de développement Marp sur le port 8083. |
+| `make rss` | Régénère le flux RSS à partir des PDF de `dist/`. |
 | `make format` | Formate les sources Markdown des présentations. |
 | `make clean` | Supprime le répertoire `dist/`. |
 | `make help` | Affiche les commandes disponibles. |
