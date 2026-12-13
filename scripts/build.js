@@ -4,6 +4,7 @@ import { execSync } from 'node:child_process';
 import { copyFileSync, readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PDFDocument } from 'pdf-lib';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = join(__dirname, '..');
@@ -31,7 +32,7 @@ for (const file of files) {
     cwd: rootDir
   });
   
-  // Combine the presentation slides into two compact printable pages.
+  // Combine the presentation slides into compact printable pages.
   const source = readFileSync(inputPath, 'utf8')
     .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
     .replace(/<style>[\s\S]*?<\/style>/, '')
@@ -59,12 +60,37 @@ for (const file of files) {
       bestDifference = difference;
     }
   }
-  const printSource = `---\nmarp: true\n---\n\n${slides.slice(0, split).join('\n\n')}\n\n---\n\n${slides.slice(split).join('\n\n')}`;
-  execSync(`marp - --html --pdf --pdf-outlines --theme "${join(rootDir, 'scripts', 'print.css')}" --output "${join(distDir, name + '.pdf')}"`, {
-    input: printSource,
+  const pdfPath = join(distDir, name + '.pdf');
+  const renderPdf = input => execSync(`marp - --html --pdf --pdf-outlines --theme "${join(rootDir, 'scripts', 'print.css')}" --output "${pdfPath}"`, {
+    input,
     stdio: ['pipe', 'inherit', 'inherit'],
     cwd: rootDir
   });
+  const singlePage = `---\nmarp: true\n---\n\n${slides.join('\n\n')}
+
+<script>
+window.addEventListener('load', () => {
+  const section = document.querySelector('section');
+  const bounds = section.getBoundingClientRect();
+  const style = getComputedStyle(section);
+  const scale = bounds.width / section.offsetWidth;
+  const right = bounds.right - parseFloat(style.paddingRight) * scale;
+  const bottom = bounds.bottom - parseFloat(style.paddingBottom) * scale;
+  const overflow = section.scrollWidth > section.clientWidth || section.scrollHeight > section.clientHeight ||
+    [...section.querySelectorAll('*')].some(element =>
+      [...element.getClientRects()].some(rect => rect.right > right + 1 || rect.bottom > bottom + 1));
+  if (overflow) {
+    const marker = document.querySelector('svg[data-marpit-svg]').cloneNode(false);
+    document.body.appendChild(marker);
+  }
+});
+</script>`;
+  renderPdf(singlePage);
+  const pdf = await PDFDocument.load(readFileSync(pdfPath));
+  if (pdf.getPageCount() > 1) {
+    const printSource = `---\nmarp: true\n---\n\n${slides.slice(0, split).join('\n\n')}\n\n---\n\n${slides.slice(split).join('\n\n')}`;
+    renderPdf(printSource);
+  }
   
   // Build PPTX
   execSync(`marp "${inputPath}" --html --pptx --output "${join(distDir, name + '.pptx')}"`, {
