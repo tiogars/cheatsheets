@@ -170,6 +170,26 @@ dotnet watch --project Demo.Api run
 
 ---
 
+## .NET : gérer une solution
+
+Créer une solution et y ajouter le projet précédent :
+
+```shell
+dotnet new sln -n Demo --format slnx
+dotnet sln Demo.slnx add Demo.Api/Demo.Api.csproj
+dotnet sln Demo.slnx list
+```
+
+Migrer une ancienne solution `.sln` vers `.slnx` :
+
+```shell
+dotnet sln Demo.sln migrate
+```
+
+La migration crée `Demo.slnx` sans supprimer `Demo.sln`.
+
+---
+
 ## .NET : tester et publier
 
 Créer un projet xUnit et référencer l'API :
