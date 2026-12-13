@@ -212,6 +212,44 @@ Le filtre suppose que des tests `UserTests` ont été ajoutés.
 
 ---
 
+## .NET : fonction à tester en C#
+
+Dans `Demo.Api/Calculatrice.cs`, ajouter la fonction à tester :
+
+```csharp
+namespace Demo.Api;
+
+public static class Calculatrice
+{
+    public static int Additionner(int a, int b) => a + b;
+}
+```
+
+---
+
+## .NET : un test xUnit en C#
+
+Dans `Demo.Tests/CalculatriceTests.cs`, ajouter le test :
+
+```csharp
+using Demo.Api;
+using Xunit;
+
+public class CalculatriceTests
+{
+    [Fact]
+    public void Additionner_DeuxNombres_RetourneLaSomme()
+    {
+        Assert.Equal(5, Calculatrice.Additionner(2, 3));
+    }
+}
+```
+
+`[Fact]` désigne un test ; `Assert.Equal` compare le résultat attendu au résultat obtenu.
+Exécuter le test avec `dotnet test Demo.Tests`.
+
+---
+
 ## .NET : mettre à jour
 
 Comparer les SDK et runtimes installés aux dernières versions publiées :
