@@ -1,6 +1,10 @@
-﻿$ErrorActionPreference = 'Stop'
-$default = Join-Path $HOME 'dev/cheatsheets'
-$destination = Read-Host "Dossier de destination des PDF [$default]"
+﻿param([string]$Destination)
+
+$ErrorActionPreference = 'Stop'
+$default = Join-Path $HOME 'dev\cheatsheets'
+if (-not $PSBoundParameters.ContainsKey('Destination')) {
+    $destination = Read-Host "Dossier de destination des PDF [$default]"
+}
 if ([string]::IsNullOrWhiteSpace($destination)) { $destination = $default }
 $null = [IO.Directory]::CreateDirectory($destination)
 $destination = (Resolve-Path -LiteralPath $destination).Path
@@ -17,3 +21,5 @@ $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 Register-ScheduledTask -TaskName 'Cheatsheets-PDF' -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Force | Out-Null
 Write-Host "Tâche quotidienne installée à 08 h (session ouverte). Destination : $destination"
+Write-Host ("Journal des téléchargements : {0}" -f (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Cheatsheets\logs\download-pdfs.log'))
+Write-Host "Pour télécharger maintenant : Start-ScheduledTask -TaskName 'Cheatsheets-PDF'"

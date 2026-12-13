@@ -50,6 +50,22 @@ Prérequis : Windows PowerShell 5.1 ou PowerShell 7 et le Planificateur de tâch
 
 Si votre politique PowerShell bloque les scripts téléchargés, examinez-les puis utilisez `Unblock-File` sur ces fichiers, conformément à la politique de votre organisation.
 
+Sous Windows, le récupérateur utilise directement `https://cheatsheets.tiogars.fr/rss.xml` et convertit les anciens liens GitHub Pages vers ce domaine HTTPS. Cela évite la redirection HTTPS vers HTTP de l’ancien domaine, refusée par PowerShell 7, sans autoriser les redirections non sécurisées.
+
+Les dossiers synchronisés par OneDrive sont pris en charge : leurs fichiers ne sont pas confondus avec des liens symboliques, qui restent refusés.
+
+Les journaux Windows sont ajoutés à `%LOCALAPPDATA%\Cheatsheets\logs\download-pdfs.log`, indépendamment du dossier de destination des PDF. Ils indiquent la version de PowerShell, le flux, les téléchargements, les fichiers déjà à jour, le bilan et les erreurs avec leur emplacement. Le paramètre `-LogPath` du récupérateur permet de choisir un autre fichier journal. Une erreur conserve un code de sortie non nul pour le Planificateur.
+
+Pour appliquer une correction à une installation existante, remplacez le récupérateur dans le dossier permanent utilisé par la tâche. Vous pouvez réinstaller la tâche avec `.\scripts\install-download-task.ps1 -Destination "C:\Mon dossier\Cheatsheets"` en conservant votre destination. La création de la tâche ne télécharge pas immédiatement les fichiers : pour lancer la récupération et consulter le résultat :
+
+```powershell
+Start-ScheduledTask -TaskName 'Cheatsheets-PDF'
+Get-ScheduledTaskInfo -TaskName 'Cheatsheets-PDF'
+Get-Content "$env:LOCALAPPDATA\Cheatsheets\logs\download-pdfs.log" -Tail 60
+```
+
+Attendez la fin de l’exécution avant de lire `LastTaskResult` : `0` indique une réussite, `1` une erreur à examiner dans le journal. La tâche doit rester dans un dossier permanent et une session doit être ouverte pour qu’elle s’exécute.
+
 Sans paramètre, les récupérateurs utilisent le sous-dossier `dev/cheatsheets` du dossier personnel. Chaque installateur demande le dossier de destination et propose ce même emplacement par défaut (Entrée pour accepter). Il transmet le chemin choisi au récupérateur et crée une tâche quotidienne à **08 h**, en remplaçant sa propre tâche si elle existe déjà. Sous Windows, la tâche s’exécute avec les droits de l’utilisateur et nécessite une session ouverte ; une exécution manquée est rattrapée dès que possible.
 
 Vous pouvez aussi récupérer les scripts sans cloner le dépôt depuis [le dossier publié](https://tiogars.github.io/cheatsheets/scripts/download-pdfs.py) : les quatre fichiers sont disponibles sous `https://tiogars.github.io/cheatsheets/scripts/` (`download-pdfs.py`, `download-pdfs.ps1`, `install-download-task.sh`, `install-download-task.ps1`). Enregistrez le récupérateur et son installateur dans le **même dossier permanent** : la tâche utilise leur chemin absolu. Les PDF peuvent être stockés ailleurs, y compris dans un chemin contenant des espaces. Sous Linux, les chemins contenant `%` ou un saut de ligne ne sont pas acceptés par l’installateur.
