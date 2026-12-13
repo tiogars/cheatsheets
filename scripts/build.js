@@ -77,6 +77,7 @@ for (const file of files) {
 
 // Copy the landing page and its assets to dist
 copyFileSync(join(rootDir, 'src', 'index.html'), join(distDir, 'index.html'));
+copyFileSync(join(rootDir, 'src', 'fonctionnement.html'), join(distDir, 'fonctionnement.html'));
 copyFileSync(join(rootDir, 'src', 'favicon.ico'), join(distDir, 'favicon.ico'));
 mkdirSync(join(distDir, 'logos'), { recursive: true });
 copyFileSync(join(rootDir, 'src', 'logos', 'fiche-code.svg'), join(distDir, 'logos', 'fiche-code.svg'));
