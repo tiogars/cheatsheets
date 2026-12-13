@@ -7,6 +7,7 @@ help:
 	@echo   make clean    Remove the distribution directory
 	@echo   make install  Install Marp dependencies
 	@echo   make build    Build the Marp presentation
+	@echo   make rss      Mettre à jour le flux RSS des PDF déjà générés
 	@echo   make format   Format the presentation source
 	@echo   make serve    Start the Marp development server
 
@@ -22,6 +23,9 @@ install:
 
 build:
 	corepack pnpm@12 build
+
+rss:
+	node scripts/update-rss.js
 
 format:
 	corepack pnpm@12 format

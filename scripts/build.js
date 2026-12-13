@@ -83,4 +83,11 @@ mkdirSync(join(distDir, 'logos'), { recursive: true });
 copyFileSync(join(rootDir, 'src', 'logos', 'fiche-code.svg'), join(distDir, 'logos', 'fiche-code.svg'));
 console.log('\n✓ Copied index.html and logo assets to dist');
 
+// Publish the feed and the standalone retrieval scripts alongside the PDFs.
+await import('./update-rss.js');
+mkdirSync(join(distDir, 'scripts'), { recursive: true });
+for (const file of ['download-pdfs.py', 'download-pdfs.ps1', 'install-download-task.sh', 'install-download-task.ps1']) {
+  copyFileSync(join(rootDir, 'scripts', file), join(distDir, 'scripts', file));
+}
+
 console.log('\nBuild completed successfully!');

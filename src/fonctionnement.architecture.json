@@ -621,7 +621,7 @@
       "type": "backend",
       "label": "Build Marp",
       "sublabel": "scripts/build.js",
-      "explanation": "Le script parcourt les thématiques, génère les présentations HTML, PDF et PowerPoint, puis copie l’accueil et ses ressources dans dist.",
+      "explanation": "Le script génère les exports et le flux rss.xml daté selon l’historique Git, puis copie l’accueil et les scripts de récupération dans dist. make build actualise l’ensemble ; make rss régénère uniquement le flux.",
       "sources": [
         {
           "path": "scripts/build.js",
@@ -640,7 +640,7 @@
       "type": "database",
       "label": "Fichiers statiques",
       "sublabel": "dist/",
-      "explanation": "Le répertoire dist contient l’accueil et les exports HTML, PDF et PowerPoint générés.",
+      "explanation": "Le répertoire dist contient l’accueil, les exports HTML, PDF et PowerPoint, rss.xml et les scripts Linux et Windows.",
       "sources": [
         {
           "path": "scripts/build.js",
@@ -668,7 +668,7 @@
       "type": "external",
       "label": "Visiteur",
       "sublabel": "Navigateur web",
-      "explanation": "Le visiteur parcourt les catégories, ouvre une présentation ou télécharge les fiches.",
+      "explanation": "Le visiteur consulte le site ou récupère les PDF à jour via le RSS. L’installateur Linux ou Windows demande le dossier local (par défaut {home}/dev/cheatsheets), puis planifie la récupération quotidienne à 08 h.",
       "sources": [
         {
           "path": "src/index.html",
@@ -728,8 +728,17 @@
       "dot": "emerald",
       "title": "Construire et publier",
       "items": [
-        "Le build génère les formats HTML, PDF et PowerPoint dans dist/.",
+        "Le build génère HTML, PDF, PowerPoint et rss.xml dans dist/.",
         "GitHub Actions publie cet ensemble sur GitHub Pages."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Récupérer automatiquement",
+      "items": [
+        "Linux : Python 3 et cron ; Windows : PowerShell et Planificateur de tâches.",
+        "L’installation demande la destination : {home}/dev/cheatsheets par défaut.",
+        "Chaque jour à 08 h, le RSS permet de récupérer les PDF absents ou mis à jour."
       ]
     }
   ]
