@@ -83,6 +83,7 @@ Les dates proviennent de la dernière modification Git de chaque thématique ou 
 | Commande | Description |
 | --- | --- |
 | `make serve` | Lance le serveur de développement Marp sur le port 8083. |
+| `make install-task` | Installe la tâche quotidienne de téléchargement des PDF avec l’installateur adapté au système (`DEST="dossier"` pour éviter la question sur la destination). |
 | `make rss` | Régénère le flux RSS à partir des PDF de `dist/`. |
 | `make format` | Formate les sources Markdown des présentations. |
 | `make clean` | Supprime le répertoire `dist/`. |
