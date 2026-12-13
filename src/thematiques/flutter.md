@@ -151,6 +151,7 @@ Créer des applications multiplateformes avec Flutter et Dart.
 
 Site de référence : [Flutter](https://flutter.dev/)
 Documentation : [Documentation Flutter](https://docs.flutter.dev/)
+Ressources complémentaires : [Cheat Sheet — Flutter](https://www.cheatsheet.fr/tag/flutter/)
 
 **Prérequis :** SDK Flutter installé (Dart inclus) et outils de la plateforme ciblée.
 

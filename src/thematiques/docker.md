@@ -152,7 +152,7 @@ Exécuter des conteneurs, construire des images et utiliser Docker Compose.
 Site de référence : [Docker](https://www.docker.com/)
 Documentation : [Documentation Docker](https://docs.docker.com/)
 
-Fiche complémentaire : [DevSheets — Docker](https://devsheets.io/sheets/docker-commands)
+Fiches complémentaires : [DevSheets — Docker](https://devsheets.io/sheets/docker-commands) · [Cheat Sheet — Docker](https://www.cheatsheet.fr/category/logiciels/docker/)
 
 **Prérequis :** Docker installé, moteur démarré et conteneurs Linux activés.
 

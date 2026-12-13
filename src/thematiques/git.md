@@ -151,6 +151,7 @@ Suivre les modifications, gérer les branches et collaborer.
 
 Site de référence : [Git](https://git-scm.com/)
 Documentation : [Documentation Git](https://git-scm.com/docs)
+Ressources complémentaires : [Cheat Sheet — Git](https://www.cheatsheet.fr/category/logiciels/git/)
 
 **Prérequis :** Git 2.23+, dépôt local existant et identité de commit configurée.
 
