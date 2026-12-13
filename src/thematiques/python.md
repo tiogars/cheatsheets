@@ -210,6 +210,21 @@ python -m pip install -r requirements.txt
 
 ---
 
+## Python : ajouter une dépendance avec uv
+
+**Prérequis :** [uv installé](https://docs.astral.sh/uv/getting-started/installation/) et un projet Python contenant un fichier `pyproject.toml`.
+
+Depuis la racine du projet :
+
+```shell
+uv add requests
+```
+
+Cette commande ajoute `requests` aux dépendances de `pyproject.toml`,
+met à jour `uv.lock` et synchronise l'environnement du projet.
+
+---
+
 ## Python : lancer les tests
 
 **Prérequis :** des tests `unittest` existants dans le dossier `tests`.
