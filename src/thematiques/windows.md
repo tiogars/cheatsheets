@@ -99,3 +99,5 @@ Remplacer `<identifiant>` par l'identifiant réel. Certaines installations deman
 - Redémarrer si nécessaire, puis contrôler Windows Update et relancer `winget upgrade`.
 
 Documentation : [Windows Update](https://support.microsoft.com/fr-fr/windows/windows-update-faq-8a903416-6f45-0718-fbee-375e92dddeb2) · [winget upgrade](https://learn.microsoft.com/fr-fr/windows/package-manager/winget/upgrade)
+
+Ressources complémentaires : [Cheat Sheet — Windows](https://www.cheatsheet.fr/category/windows/)
