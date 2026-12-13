@@ -12,7 +12,7 @@ Des fiches de référence en français sur les outils, langages et plateformes d
 ### Prérequis
 
 - Node.js 20 ou plus récent et Corepack, pour utiliser pnpm.
-- Un navigateur Chromium ou Chrome installé, nécessaire à l’export PDF et PowerPoint par Marp.
+- Un navigateur Chromium, Chrome, Edge ou Firefox installé, nécessaire à l’export PDF et PowerPoint par Marp.
 - Make.
 
 ### Installation et génération
